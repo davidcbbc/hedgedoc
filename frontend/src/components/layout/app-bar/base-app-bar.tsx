@@ -12,6 +12,7 @@ import { HelpDropdown } from './app-bar-elements/help-dropdown/help-dropdown'
 import { UserElement } from './app-bar-elements/user-element'
 import styles from './navbar.module.scss'
 import type { PropsWithChildren } from 'react'
+import Link from 'next/link'
 import React from 'react'
 import { Nav, Navbar } from 'react-bootstrap'
 import { cypressId } from '../../../utils/cypress-attribute'
@@ -31,6 +32,9 @@ export const BaseAppBar: React.FC<PropsWithChildren<BaseAppBarProps>> = ({ child
       {...cypressId('base-app-bar')}>
       <Nav className={`align-items-center justify-content-start gap-2 flex-grow-1 ${styles.side}`}>
         <BrandingElement />
+        <Nav.Link as={Link} href='/public-notes' className='text-secondary'>
+          Public notes
+        </Nav.Link>
         {additionalContentLeft}
       </Nav>
       <Nav className={`align-items-center flex-fill overflow-hidden px-4 ${styles.center}`}>{children}</Nav>

@@ -33,6 +33,16 @@ export const getNoteMetadata = async (noteAlias: string): Promise<NoteMetadataIn
 }
 
 /**
+ * Retrieves metadata for all public notes.
+ *
+ * @return List of public note metadata.
+ */
+export const getPublicNotes = async (): Promise<NoteMetadataInterface[]> => {
+  const response = await new GetApiRequestBuilder<NoteMetadataInterface[]>('public-notes').sendRequest()
+  return response.asParsedJsonObject()
+}
+
+/**
  * Returns a list of media objects associated with the specified note.
  *
  * @param noteAlias The id or alias of the note.

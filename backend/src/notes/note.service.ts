@@ -7,10 +7,12 @@ import { PermissionLevel } from '@hedgedoc/commons';
 import {
   FieldNameAlias,
   FieldNameNote,
+  FieldNameNoteGroupPermission,
   FieldNameRevision,
   Note,
   TableAlias,
   TableNote,
+  TableNoteGroupPermission,
 } from '@hedgedoc/database';
 import { SpecialGroup } from '@hedgedoc/database';
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
@@ -399,6 +401,34 @@ export class NoteService {
         metadata: await this.toNoteMetadataDto(noteId, transaction),
         editedByAtPosition: [],
       });
+    });
+  }
+
+  /**
+   * Returns metadata for all notes shared with the everyone group.
+   *
+   * @returns Array of public note metadata sorted by last update
+   */
+  async getPublicNoteMetadata(): Promise<NoteMetadataDto[]> {
+    return await this.knex.transaction(async (transaction) => {
+      const everyoneGroupId = await this.groupsService.getGroupIdByName(
+        SpecialGroup.EVERYONE,
+        transaction,
+      );
+      const publicNotes = await transaction(TableNoteGroupPermission)
+        .distinct(FieldNameNoteGroupPermission.noteId)
+        .where(FieldNameNoteGroupPermission.groupId, everyoneGroupId);
+      const noteMetadata = await Promise.all(
+        publicNotes.map((note) =>
+          this.innerToNoteMetadataDto(
+            note[FieldNameNoteGroupPermission.noteId],
+            transaction,
+          ),
+        ),
+      );
+      return noteMetadata.sort((first, second) =>
+        second.updatedAt.localeCompare(first.updatedAt),
+      );
     });
   }
 }
