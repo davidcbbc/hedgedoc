@@ -27,6 +27,7 @@ import { GroupsController } from './groups/groups.controller';
 import { MeController } from './me/me.controller';
 import { MediaController } from './media/media.controller';
 import { NotesController } from './notes/notes.controller';
+import { PublicNotesController } from './notes/public-notes.controller';
 import { UsersController } from './users/users.controller';
 
 @Module({
@@ -49,6 +50,7 @@ import { UsersController } from './users/users.controller';
     MediaController,
     MeController,
     NotesController,
+    PublicNotesController,
     AliasController,
     AuthController,
     UsersController,
